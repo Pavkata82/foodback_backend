@@ -16,7 +16,6 @@ def login():
 
     user = User.query.filter_by(username=username).first()
     if user and check_password_hash(user.password, password):
-        # Normally you would generate a JWT token here
         return jsonify({
             "id": user.id,
             "username": user.username,
@@ -24,7 +23,6 @@ def login():
         }), 200
     return jsonify({"error": "Invalid credentials"}), 401
 
-# Example route to register a user (hashed password)
 @auth_bp.route('/register', methods=['POST'])
 def register():
     data = request.get_json()
